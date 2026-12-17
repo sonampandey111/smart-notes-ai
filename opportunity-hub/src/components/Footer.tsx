@@ -25,6 +25,23 @@ export function Footer() {
             Post Opportunity
           </Link>
           <a
+            href="https://sonampandey111.github.io/smart-notes-ai/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Live Site
+            <ExternalLink className="h-3 w-3" />
+          </a>
+          <a
+            href="https://github.com/sonampandey111/smart-notes-ai/tree/main/opportunity-hub"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-slate-900 dark:hover:text-zinc-200"
+          >
+            GitHub
+          </a>
+          <a
             href={SUPABASE_DASHBOARD_URL}
             target="_blank"
             rel="noreferrer"

@@ -1,0 +1,60 @@
+name: Deploy OpportunityHub to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "opportunity-hub/**"
+      - ".github/workflows/deploy-opportunity-hub.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: opportunity-hub
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: opportunity-hub/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build OpportunityHub Web Application
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://uwoysjmrxmkdninciraz.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ujXFeMH5EumfuJOVX__4Lg_OyzYHHP5
+
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: opportunity-hub/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
