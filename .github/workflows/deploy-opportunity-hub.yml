@@ -43,6 +43,11 @@ jobs:
           VITE_SUPABASE_URL: https://uwoysjmrxmkdninciraz.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ujXFeMH5EumfuJOVX__4Lg_OyzYHHP5
 
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - name: Upload GitHub Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
